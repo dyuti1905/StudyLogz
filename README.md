@@ -1,0 +1,52 @@
+<p align="center">
+  <img src="ui/tomato.png" width="230" alt="StudyLogz tomato studying with headphones">
+</p>
+
+# StudyLogz
+
+StudyLogz keeps a timer, an annotated syllabus and a study journal together for each subject. Start a session, switch to your syllabus and mark off topics as you go. When you finish, rate the session and leave yourself a note for next time.
+
+Use it on the **web**, **macOS** or **Android**. No sign-up or backend required.
+
+## Quick start
+
+From the project root, start a local server with Python 3.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Open [StudyLogz](http://127.0.0.1:8000/) in your browser. To build a single offline HTML file, run `python3 scripts/build-web.py` and open `build/StudyLogz.html`.
+
+For desktop and mobile builds, see the [macOS](BUILDING.md#build-for-mac) and [Android](BUILDING.md#build-for-android) instructions.
+
+## What you can do
+
+- **Logz** — Name your topic, set a countdown or start the stopwatch. Pause whenever you need to. The final five ticks can be muted.
+- **Session history** — Rate sessions from 1 to 10, edit notes and search by topic. A rating of 8 or higher gets confetti.
+- **Syllabus** — Upload an image, zoom in and annotate it with the pen or highlighter. Undo, redo and export your work.
+- **Calendar** — Pick a date to review sessions. See daily totals and keep track of your study streak.
+- **Subjects** — Keep up to 15 subjects separate. Use the subject menu to switch between them, rename one or change its icon.
+- **Appearance** — Pick one of six themes, including dark mode, and personalise the greeting in Settings.
+
+## Editions and privacy
+
+| Edition | Source | Storage |
+| --- | --- | --- |
+| Browser and offline HTML | [web](web/) | Browser local storage and IndexedDB |
+| Mac | [desktop](desktop/) and [ui](ui/) | Application Support on the Mac |
+| Android | [android](android/) and [ui](ui/) | App-private files on the device |
+
+Your study records stay on the device. To transfer them, use **Settings → Export backup** and **Settings → Restore**. A restore replaces the destination records. Save a backup first and keep it private. Devices do not sync automatically.
+
+The Mac and Android apps also display greetings for Indian holidays, including Durga Puja. They periodically check Google Calendar’s public Holidays in India feed while online. They do not access your personal calendar. Turn off holiday wishes and updates in Settings to disable these requests.
+
+## Development
+
+Read the [build guide and source map](BUILDING.md) before editing. The native interface in `ui/` expects an app storage bridge. Use `web/` for a standalone browser preview.
+
+Run `bash scripts/test.sh` with Node.js 22 or 24. See [Contributing](CONTRIBUTING.md) for test coverage and reporting issues.
+
+## Licence
+
+StudyLogz is released under the [MIT License](LICENSE). Bundled fonts, icons and calendar data have separate [third-party notices](THIRD_PARTY.md).

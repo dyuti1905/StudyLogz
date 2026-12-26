@@ -13,7 +13,7 @@ mkdir -p build
 work=$(mktemp -d "$PWD/build/android.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/classes"
-args=(-source 1.8 -target 1.8 -bootclasspath "$jar:$tools/core-lambda-stubs.jar" -encoding UTF-8 -d "$work/classes" android/src/Main.java)
+args=(-source 1.8 -target 1.8 -bootclasspath "$jar:$tools/core-lambda-stubs.jar" -encoding UTF-8 -d "$work/classes" android/src/*.java)
 if [[ -n "${ECJ_JAR:-}" ]]; then
   java -jar "$ECJ_JAR" -nowarn "${args[@]}"
 else

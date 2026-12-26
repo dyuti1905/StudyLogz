@@ -8,17 +8,26 @@ function appearance(){
  })
 }
 function settings(){
+ const apply=()=>{
+  state.wishes=$('#wishes').checked;state.user=$('#name').value.trim();state.sound=$('#tick').checked
+  return save()
+ }
  pop('Settings',`<label>Greeting name<input id="name" maxlength="26" value="${esc(state.user)}" placeholder="Your name"></label>
  <label class="toggle"><input type="checkbox" id="tick" ${state.sound?'checked':''}>Tick during the last 5 seconds</label>
  <label class="toggle"><input type="checkbox" id="wishes" ${state.wishes!==false?'checked':''}>Holiday wishes &amp; calendar updates</label>
  <div class="holidayPref"><p>Uses Google Calendar’s public Holidays in India. Dates are saved offline and checked weekly. No personal calendar access.</p>
  <button class="outline" type="button" id="refreshDates">Refresh dates</button> <small id="dateStatus">${syncLabel()}</small></div>
- <div class="backup"><h3>Study data</h3><p>Back up finished sessions and annotated syllabuses before switching devices or uninstalling. Restoring a backup replaces all study data on this device.</p>
+ <div class="backup"><h3>Study data</h3><p>Backups include sessions and syllabuses. Restoring replaces all study data on this device.</p>
  <div class="backup-actions"><button type="button" id="export" class="outline">${ico('download',18)}<span>Export backup</span></button><button type="button" class="outline" id="import">${ico('upload',18)}<span>Restore</span></button></div>
+ <button type="button" class="syncLink" id="openSync">${bluetoothIcon} Bluetooth sync ${ico('chevron-right',18)}</button>
  <input hidden type="file" accept="application/json,.json" id="restore"></div>
  ${footer('Save changes')}`,()=>{
- state.wishes=$('#wishes').checked;state.user=$('#name').value.trim();state.sound=$('#tick').checked;save();dialog.close();render()
+ apply();dialog.close();render()
  })
+ $('#openSync').onclick=async()=>{
+  if(state.active)return toast('Finish your session before syncing.')
+  if(await apply()&&dialog.open&&$('#openSync')){render();syncDialog()}
+ }
  $('#refreshDates').onclick=()=>updateHolidays(true);$('#export').onclick=exportBackup
  $('#import').onclick=()=>state.active?toast('Finish the running session before restoring a backup.') : $('#restore').click()
  $('#restore').onchange=e=>restoreBackup(e.target.files[0])
@@ -47,9 +56,16 @@ async function restoreBackup(file){
  checked(str(s.name)&&str(s.topic)&&int(s.i)&&symbols[s.i]&&int(s.length)&&s.length>0&&s.length<=43259&&['timer','up'].includes(s.mode)&&Array.isArray(s.logs))
  const n=makeSubject(s.name,s.i);if(s.id===data.current)fresh.current=n.id
  n.topic=s.topic;n.length=s.length;n.mode=s.mode
+ if(s.removed!==undefined){
+  checked(Array.isArray(s.removed)&&s.removed.every(syncKeyOK));n.removed=s.removed
+ }
  for(const l of s.logs){
  checked(num(l.start)&&num(l.end)&&Math.abs(l.start)<8e15&&Math.abs(l.end)<8e15&&str(l.note)&&str(l.topic)&&num(l.seconds)&&l.seconds>0&&int(l.rating)&&l.rating>=0&&l.rating<=10)
- n.logs.push({id:id(),start:l.start,end:l.end,seconds:l.seconds,note:l.note,topic:l.topic,rating:l.rating})
+ const meta={}
+ if(l.syncId!==undefined){checked(syncKeyOK(l.syncId));meta.syncId=l.syncId}
+ if(l.ratedAt!==undefined)meta.ratedAt=editTime(l.ratedAt)
+ if(l.notedAt!==undefined)meta.notedAt=editTime(l.notedAt)
+ n.logs.push({id:id(),...meta,start:l.start,end:l.end,seconds:l.seconds,note:l.note,topic:l.topic,rating:l.rating})
  }
  fresh.subjects.push(n)
  if(!sheets[j])continue

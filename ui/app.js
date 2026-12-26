@@ -222,7 +222,7 @@ function finish(auto=false){
  let s=state.subjects.find(v=>v.id===a.subject),end=Date.now(),ms=elapsed(a,end)
  if(a.target&&ms>=a.target){end-=ms-a.target;ms=a.target}
  else if(!a.since)end=a.start+ms+(a.pausedBefore||0)
- const l={id:id(),start:a.start,end,topic:s.topic.trim()||'Study session',seconds:Math.max(1,Math.floor(ms/1000)),note:'',rating:0}
+ const l={id:id(),syncId:id(),start:a.start,end,topic:s.topic.trim()||'Study session',seconds:Math.max(1,Math.floor(ms/1000)),note:'',rating:0}
  s.logs.unshift(l);s.topic='';state.active=null;expanded=false
  if(s===sub()){range='All time';query=''}
  save();render()
@@ -237,7 +237,7 @@ function rate(l,fresh=false,s=sub()){
  <strong>How did it go?</strong>${ratingRow(l.rating)}<div class="between"><small>Struggled</small><small>Excellent</small></div>
  <div class="footer"><button type="button" class="outline" data-do="close">${fresh?'Rate later':'Cancel'}</button></div>`)
  $$('.ratings button').forEach(b=>b.onclick=()=>{
- l.rating=+b.dataset.value;save();dialog.close();render()
+ l.rating=+b.dataset.value;l.ratedAt=Date.now();save();dialog.close();render()
  if(l.rating>7)confetti()
  })
 }
@@ -252,7 +252,7 @@ function confetti(){
 }
 function editNote(l){
  pop('Session note',`<label>${esc(l.topic)}<textarea autofocus rows="6" maxlength="5000" placeholder="What did you learn?">${esc(l.note)}</textarea></label>${footer('Save note')}`,()=>{
- l.note=$('textarea').value.trim();save();dialog.close();historyList()
+ l.note=$('textarea').value.trim();l.notedAt=Date.now();save();dialog.close();historyList()
  })
 }
 function manual(){
@@ -261,7 +261,7 @@ function manual(){
  const date=$('#manualDay').value,t1=$('#begin').value,t2=$('#end').value
  let start=+new Date(date+'T'+t1),end=+new Date((t2<t1?addDays(date,1):date)+'T'+t2)
  if(end<=start||end>Date.now())return toast('Choose a finished session with different start and end times.')
- sub().logs.unshift({id:id(),topic:$('#manualName').value.trim()||'Study session',start,end,seconds:Math.floor((end-start)/1000),rating:r,note:''})
+ sub().logs.unshift({id:id(),syncId:id(),topic:$('#manualName').value.trim()||'Study session',start,end,seconds:Math.floor((end-start)/1000),rating:r,note:''})
  selected=date;month=date.slice(0,7);range='All time';query='';save();dialog.close();render();if(r>7)confetti()
  })
  $$('.ratings button').forEach(b=>b.onclick=()=>{r=+b.dataset.value;$$('.ratings button').forEach(x=>x.classList.toggle('chosen',b===x))})
@@ -319,6 +319,6 @@ document.addEventListener('click',e=>{
  case 'manual':manual();break
  case 'rate':rate(l);break
  case 'note':editNote(l);break
- case 'delLog':ask('Delete session?',`Remove “${l.topic}” and its note from your history?`,'Delete',()=>{sub().logs=sub().logs.filter(x=>x!==l);save();render()});break
+ case 'delLog':ask('Delete session?',`Remove “${l.topic}” and its note from your history?`,'Delete',()=>{deleteSession(sub(),l);save();render()});break
  }
 })

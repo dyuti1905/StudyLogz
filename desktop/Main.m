@@ -5,6 +5,7 @@ static NSWindow *window;
 static WKWebView *web;
 static NSString *feed=@"https://calendar.google.com/calendar/ical/en.indian%23holiday%40group.v.calendar.google.com/public/basic.ics";
 typedef void (^Reply)(id,NSString*);
+#import "Bluetooth.h"
 static NSMenu *submenu(NSMenu *bar, NSString *title) {
  NSMenu *sub=[[NSMenu alloc] initWithTitle:title];
  [[bar addItemWithTitle:title action:NULL keyEquivalent:@""] setSubmenu:sub];
@@ -60,6 +61,7 @@ static BOOL validKey(NSString *key){
  handler([url isFileURL]&&[[url path] isEqualToString:entry]?1:0);
 }
 - (void)webViewWebContentProcessDidTerminate:(WKWebView*)w {
+ [bluetooth stop:@"Window closed."];
  NSURL *file=[NSURL fileURLWithPath:entry];[w loadFileURL:file allowingReadAccessToURL:file];
 }
 - (void)webView:(WKWebView*)w runOpenPanelWithParameters:(id)params initiatedByFrame:(id)frame completionHandler:(void (^)(NSArray*))done {
@@ -71,6 +73,10 @@ static BOOL validKey(NSString *key){
  if(![args isKindOfClass:[NSArray class]]||[args count]!=3){reply(nil,@"Invalid arguments");return;}
  NSString *op=[args objectAtIndex:0],*key=[args objectAtIndex:1],*value=[args objectAtIndex:2];
  if(![op isKindOfClass:[NSString class]]||![key isKindOfClass:[NSString class]]||![value isKindOfClass:[NSString class]]){reply(nil,@"Invalid request");return;}
+ if([op isEqualToString:@"bluetooth"]){
+   if(!bluetooth)bluetooth=[StudyCentral new];
+   [bluetooth command:key value:value reply:reply];return;
+ }
  if([op isEqualToString:@"calendar"]){
    dispatch_async(dispatch_get_global_queue(0,0),^{
      @autoreleasepool {

@@ -6,10 +6,16 @@ Run commands at the repository root. Use Python 3.9 or newer for the packaging s
 
 Serve `web/` directly over localhost or HTTPS. For a single file you can open offline, run `python3 scripts/build-web.py`. The result is `build/StudyLogz.html`.
 
+The [download website](https://dyuti1905.github.io/StudyLogz/) is separate from the browser edition. GitHub Pages serves the root of the main branch. To preview it, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root. Keep links relative to support the project path.
+
 ## Where to edit
 
 | Path | Purpose |
 | --- | --- |
+| `index.html`, `site/`, `downloads/` | Download website, slides and signed packages |
+| `ui/progress.js`, `ui/sync.js` | Progress validation, merge rules and Bluetooth workflow |
+| `android/src/SyncServer.java` | Bluetooth LE advertisement, encrypted GATT characteristic and phone state |
+| `desktop/Bluetooth.h` | Mac CoreBluetooth central and bridge commands |
 | `ui/app.js` | Subjects, countdown, stopwatch, five ticks, ratings, notes and calendar |
 | `ui/app.css` and `ui/index.html` | Layout, colours, typography and responsive styling |
 | `ui/syllabus.js` | Image import, pen, highlighter, zoom, undo and redo |
@@ -19,7 +25,7 @@ Serve `web/` directly over localhost or HTTPS. For a single file you can open of
 | `desktop/Main.m` | macOS entry point, window, WKWebView, native file dialogs and storage |
 | `desktop/Cocoa.h` | Objective-C declarations used by the original cross-build |
 | `android/src/Main.java` | Android Activity, WebView, local assets, file picker and storage |
-| `android/AndroidManifest.xml` | Android app ID, SDK levels, launcher and network permission |
+| `android/AndroidManifest.xml` | Android app ID, SDK levels, launcher, network and Bluetooth permissions |
 | `web/` | Earlier browser app using localStorage and IndexedDB |
 | `scripts/` and `tests/` | Packaging, optional asset generation and automated checks |
 
@@ -66,3 +72,11 @@ A build signed with a different key cannot update that installation in place. Ex
 ## Test and verify
 
 Run `bash scripts/test.sh` with Node.js 22 or 24. The tests check script syntax, timer behaviour, tick scheduling, backup round trips, restored annotations and Puja dates. They simulate the platform bridges in memory.
+
+## Testing Bluetooth
+
+Run `bash scripts/test.sh` with Node.js 22 or newer. The simulated link runs both JavaScript exchange routines. It does not emulate the radios, OS permission prompts or the native Bluetooth implementations.
+
+For a physical test, use disposable study data and finish all timers. Create one shared subject with distinct sessions and one device-only subject. Follow the [pairing steps](README.md#bluetooth-sync-beta). Check the notes, ratings and calendar totals on both devices and repeat to verify that session counts remain stable. Edit a note on one device and a rating on the other, then sync again. Test cancellation, denied permissions, Bluetooth off, and disconnecting mid-transfer before repeating the sync.
+
+Android advertises a custom service. The Mac initiates a connection, writes a six-digit confirmation code and waits for approval on both screens. The encrypted characteristic carries bounded, acknowledged chunks of UTF-8 progress encoded in base64. Both sides validate and merge their snapshots locally. The Mac saves first, then requests the phone save and waits for acknowledgement. The two saves are independent. If a device disconnects between saves, retry to reconcile the histories.

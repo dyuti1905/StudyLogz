@@ -382,3 +382,14 @@ body:not([data-theme=night]) .wish.diya{background:linear-gradient(112deg,#fff2c
 .backup{margin-top:14px}
 #sidebar{padding-bottom:max(14px,env(safe-area-inset-bottom))}
 @media(max-width:680px){.wish{gap:10px;padding:12px;margin-bottom:14px}.wish p{font-size:.83rem}.wish h3{font-size:1rem}.wish>svg{width:38px}.wish button{width:24px}.bigCal .holiday:after{font-size:.7rem;top:0}#sidebar{padding-bottom:max(5px,env(safe-area-inset-bottom))}.topic input{font-size:16px}.topic input::placeholder{font-size:.8rem}}
+.syncLink{width:100%;height:46px;margin-top:12px;color:var(--strong);background:var(--tint);border-radius:12px;justify-content:flex-start;padding:0 15px;gap:10px}
+.syncLink svg:last-child{margin-left:auto}
+.syncLink:hover{box-shadow:inset 0 0 0 1px var(--a)}
+.syncArt{display:grid;place-items:center;border-radius:17px;background:linear-gradient(120deg,var(--start),var(--stop));padding:9px}
+.syncArt svg{max-width:100%;height:auto}
+#syncPanel{text-align:center;margin:24px 0 20px}
+#syncPanel h3{font-size:1.34rem}
+#syncPanel p,.syncInfo{display:block;line-height:1.55;text-align:center;margin:10px auto 0;max-width:37ch}
+#syncPanel strong{display:block;color:var(--strong);letter-spacing:.2em;font-size:2rem;font-variant-numeric:tabular-nums;margin-top:12px}
+#syncAction{width:100%;font-size:1rem}
+.syncInfo{margin-top:16px;max-width:43ch}

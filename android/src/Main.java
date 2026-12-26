@@ -16,6 +16,15 @@ public final class Main extends Activity {
   static final String FEED="https://calendar.google.com/calendar/ical/en.indian%23holiday%40group.v.calendar.google.com/public/basic.ics";
   static final String HOME="https://appassets.androidplatform.net/";
   WebView view;
+  final SyncServer sync = new SyncServer(this);
+  @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){
+    super.onRequestPermissionsResult(request,permissions,results);
+    if(request==SyncServer.PERMISSIONS)sync.permissionResult(results);
+  }
+  @Override protected void onDestroy(){
+    sync.end("idle");
+    super.onDestroy();
+  }
   ValueCallback<Uri[]> chooser;
   volatile File pending;
   @Override public void onCreate(Bundle saved){
@@ -95,6 +104,7 @@ public final class Main extends Activity {
     @JavascriptInterface public void background(){runOnUiThread(()->moveTaskToBack(true));}
     @JavascriptInterface public synchronized String store(String op,String key,String text){
       try{
+        if(op.equals("bluetooth"))return sync.command(key,text);
         if(op.equals("export")){
           if(pending!=null||!key.matches("StudyLogz-(syllabus[.]png|[0-9-]+[.]json)"))return null;
           File temp=new File(getCacheDir(),"export.tmp");

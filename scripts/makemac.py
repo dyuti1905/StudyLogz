@@ -7,7 +7,7 @@ if app.parent.exists():
 (app/'Resources').mkdir(parents=True)
 (app/'MacOS').mkdir()
 shutil.copyfile('desktop/StudyLogz.icns',app/'Resources/StudyLogz.icns')
-info=dict(CFBundleDevelopmentRegion='en',CFBundleName='StudyLogz',CFBundleDisplayName='StudyLogz',CFBundleIdentifier='app.studylogz.personal',CFBundleShortVersionString='2.1',CFBundleVersion='3',CFBundlePackageType='APPL',CFBundleExecutable='StudyLogz',CFBundleIconFile='StudyLogz.icns',LSMinimumSystemVersion='13.0',NSHighResolutionCapable=True,NSPrincipalClass='NSApplication',NSHumanReadableCopyright='StudyLogz contributors')
+info=dict(CFBundleDevelopmentRegion='en',CFBundleName='StudyLogz',CFBundleDisplayName='StudyLogz',CFBundleIdentifier='app.studylogz.personal',CFBundleShortVersionString='2.2',CFBundleVersion='4',NSBluetoothAlwaysUsageDescription='Connect to your nearby Android phone to sync study sessions when you choose.',CFBundlePackageType='APPL',CFBundleExecutable='StudyLogz',CFBundleIconFile='StudyLogz.icns',LSMinimumSystemVersion='13.0',NSHighResolutionCapable=True,NSPrincipalClass='NSApplication',NSHumanReadableCopyright='StudyLogz contributors')
 (app/'Info.plist').write_bytes(plistlib.dumps(info))
 def asset(name,mime):
  return 'data:'+mime+';base64,'+base64.b64encode(Path('ui',name).read_bytes()).decode()

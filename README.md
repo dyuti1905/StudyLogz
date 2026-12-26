@@ -6,18 +6,20 @@
 
 <p align="center">A free, offline study timer, syllabus annotator and journal for Mac and Android.</p>
 
-## Download StudyLogz 2.1
+[Visit StudyLogz and browse the screenshots](https://dyuti1905.github.io/StudyLogz/)
+
+## Download StudyLogz 2.2
 
 | Get the app | Requirements | Download size |
 | --- | --- | --- |
-| **[Download for Mac (.zip)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.1/StudyLogz-2.1-Mac.zip)** | macOS 13 Ventura or later · Apple silicon or Intel (64-bit) | 3.1 MB |
-| **[Download for Android (.apk)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.1/StudyLogz-2.1-Android.apk)** | Android 8.0 Oreo or later (API 26+) · up-to-date Android System WebView | 2.9 MB |
+| **[Download for Mac (.zip)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.2/StudyLogz-2.2-Mac.zip)** | macOS 13 Ventura or later · Apple silicon or Intel (64-bit) | 3.1 MB |
+| **[Download for Android (.apk)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.2/StudyLogz-2.2-Android.apk)** | Android 8.0 Oreo or later (API 26+) · up-to-date Android System WebView | 2.9 MB |
 
-**Android alternative** — If the APK link fails, [download the Android ZIP](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.1/StudyLogz-2.1-Android.zip) and extract the same signed APK before opening it.
+**Android alternative** — If the APK link fails, [download the Android ZIP](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.2/StudyLogz-2.2-Android.zip) and extract the same signed APK before opening it.
 
-[Verify these downloads with SHA-256](downloads/v2.1/SHA256SUMS) · [Build from source](BUILDING.md)
+[Verify these downloads with SHA-256](downloads/v2.2/SHA256SUMS) · [Build from source](BUILDING.md)
 
-**New in 2.1** — Export backup and Restore have more space in Settings and stack on narrow screens. Before updating, save a copy of your data with **Settings → Export backup**.
+**New in 2.2** — Mac and Android can now exchange completed sessions over Bluetooth (beta). Before updating, save a copy of your data with **Settings → Export backup**.
 
 - **Mac** — Unzip the file and move StudyLogz to Applications. This universal build is ad hoc signed and has no Apple notarisation. macOS may block it.
 - **Android** — Open the APK on your phone to install or update. This is a direct, independently signed download outside Google Play. It uses the same signing key as the original 2.0 APK.
@@ -51,6 +53,17 @@ For desktop and mobile builds, see the [macOS](BUILDING.md#build-for-mac) and [A
 - **Subjects** — Keep up to 15 subjects separate. Use the subject menu to switch between them, rename one or change its icon.
 - **Appearance** — Pick one of six themes, including dark mode, and personalise the greeting in Settings.
 
+## Bluetooth sync (beta)
+
+1. Install 2.2 on both devices. Finish any timers and export a backup from each device. Use matching names for the subjects you want to combine.
+2. Turn on Bluetooth. In **Settings → Bluetooth sync** on Android, tap **Make discoverable**. On your Mac, open the same panel and choose **Find phone**.
+3. Allow Bluetooth access and accept any system pairing prompts for your devices. Only choose **Codes match** if you see the same six digits in both apps.
+4. Keep both apps open until each shows **Progress synced**. If a connection drops, start a new sync on both devices. Repeating a sync recognises previously shared sessions.
+
+Sync is manual. Both apps combine completed sessions, update calendar totals and streaks, and exchange notes and ratings. Each field uses the latest edit time, so keep both device clocks accurate. Individual session deletions also sync. Deleting an entire subject is local. Rename subjects on both devices to keep names aligned, as different names create separate subjects. Syllabuses, preferences and running timers stay local.
+
+Requires a Mac with Bluetooth LE and an Android phone with Bluetooth LE advertising. There is a limit of 15 subjects after merging and a 3 MiB progress snapshot per device. Use a file backup to move larger histories or annotated images. A restore replaces the destination data.
+
 ## Editions and privacy
 
 | Edition | Source | Storage |
@@ -59,7 +72,7 @@ For desktop and mobile builds, see the [macOS](BUILDING.md#build-for-mac) and [A
 | Mac | [desktop](desktop/) and [ui](ui/) | Application Support on the Mac |
 | Android | [android](android/) and [ui](ui/) | App-private files on the device |
 
-Your study records stay on the device. To transfer them, use **Settings → Export backup** and **Settings → Restore**. A restore replaces the destination records. Save a backup first and keep it private. Devices do not sync automatically.
+Study records are stored locally. Bluetooth transfers go directly between the native apps after you confirm. The browser edition uses file backups. Keep exported files private.
 
 The Mac and Android apps also display greetings for Indian holidays, including Durga Puja. They periodically check Google Calendar’s public Holidays in India feed while online. They do not access your personal calendar. Turn off holiday wishes and updates in Settings to disable these requests.
 

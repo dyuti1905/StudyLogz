@@ -4,9 +4,15 @@
 
 <h1 align="center">StudyLogz</h1>
 
-<p align="center">A free, offline study timer, syllabus annotator and journal for Mac and Android.</p>
+<p align="center"><strong>Free, open-source study tracker for Mac, Android and the web</strong></p>
 
-[Visit StudyLogz and browse the screenshots](https://dyuti1905.github.io/StudyLogz/)
+<p align="center">
+  <a href="https://dyuti1905.github.io/StudyLogz/">StudyLogz website</a> ·
+  <a href="https://dyuti1905.github.io/StudyLogz/#download">Downloads</a> ·
+  <a href="https://dyuti1905.github.io/StudyLogz/#releases">Release notes</a>
+</p>
+
+**StudyLogz** helps you track study time by subject, annotate your syllabus and remember what to review next. It works offline without an account. This is the official GitHub repository for StudyLogz, maintained by [@dyuti1905](https://github.com/dyuti1905).
 
 ## Download StudyLogz 2.3
 
@@ -28,9 +34,11 @@ The packages passed automated tests and signing checks. Physical device testing 
 
 ## About StudyLogz
 
-StudyLogz keeps a timer, an annotated syllabus and a study journal together for each subject. Start a session, switch to your syllabus and mark off topics as you go. When you finish, rate the session and leave yourself a note for next time.
+Start a Pomodoro timer for a topic like trigonometry, then mark off the exercises on your syllabus. When the timer ends, rate the session and leave yourself a note. The next time you open that subject, your notes and study calendar are right there.
 
-Use it on the **web**, **macOS** or **Android**. No sign-up or backend required.
+[![StudyLogz on Mac showing a trigonometry focus timer, study streak and session history](site/shots/timer.jpg)](https://dyuti1905.github.io/StudyLogz/)
+
+[Explore the Mac and Android screenshots](https://dyuti1905.github.io/StudyLogz/#screenshots)
 
 ## Run the browser edition
 

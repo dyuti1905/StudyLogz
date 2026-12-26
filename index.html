@@ -4,9 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9f3">
-  <meta name="description" content="Explore StudyLogz, a free offline focus timer, session journal and syllabus tracker for Mac and Android. Download version 2.3.">
+  <title>StudyLogz — Open-source study tracker for Mac and Android</title>
+  <meta name="description" content="Download StudyLogz, a free offline study tracker with a Pomodoro timer, session notes and syllabus annotation. Explore the source code on GitHub.">
   <meta name="referrer" content="no-referrer">
-  <title>StudyLogz — Study tracker for Mac and Android</title>
+  <link rel="canonical" href="https://dyuti1905.github.io/StudyLogz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyLogz">
+  <meta property="og:title" content="StudyLogz — Open-source study tracker for Mac and Android">
+  <meta property="og:description" content="Time your study sessions, mark up your syllabus and track progress by subject. Free, offline and open source.">
+  <meta property="og:url" content="https://dyuti1905.github.io/StudyLogz/">
+  <meta property="og:image" content="https://dyuti1905.github.io/StudyLogz/site/shots/timer.jpg">
+  <meta property="og:image:width" content="1740">
+  <meta property="og:image:height" content="1170">
+  <meta property="og:image:alt" content="StudyLogz showing a trigonometry focus timer and session history">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "@id": "https://github.com/dyuti1905/StudyLogz#source",
+    "name": "StudyLogz",
+    "url": "https://github.com/dyuti1905/StudyLogz",
+    "codeRepository": "https://github.com/dyuti1905/StudyLogz",
+    "license": "https://github.com/dyuti1905/StudyLogz/blob/main/LICENSE",
+    "maintainer": {
+      "@type": "Person",
+      "name": "dyuti1905",
+      "url": "https://github.com/dyuti1905"
+    },
+    "targetProduct": {
+      "@type": "SoftwareApplication",
+      "@id": "https://dyuti1905.github.io/StudyLogz/#app",
+      "name": "StudyLogz",
+      "url": "https://dyuti1905.github.io/StudyLogz/",
+      "description": "An offline study tracker with a Pomodoro timer, a study journal and syllabus annotation.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": ["macOS 13 or later", "Android 8.0 or later"],
+      "downloadUrl": "https://dyuti1905.github.io/StudyLogz/#download",
+      "screenshot": "https://dyuti1905.github.io/StudyLogz/site/shots/timer.jpg",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}
+    }
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="site/logo.svg">
   <link rel="preload" href="site/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="site/dm.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,7 +85,7 @@
     <section class="showcase" aria-labelledby="headline">
       <div class="intro">
         <h1 id="headline">Make study time <em>count.<svg class="underline" viewBox="0 0 235 21" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q87-7 211 6q25 4 21 9Q126 4 6 20Q0 21 3 14Z" fill="currentColor"/></svg></em></h1>
-        <p>A focus timer, study journal, and syllabus tracker in one free app.</p>
+        <p>StudyLogz is a free, open-source study tracker for Mac and Android.</p>
       </div>
       <div class="art" aria-hidden="true">
         <svg class="pencil"><use href="site/ink.svg#pencil"/></svg>
@@ -58,7 +97,7 @@
         <svg class="heart"><use href="site/ink.svg#heart"/></svg>
         <svg class="ring" viewBox="0 0 42 42"><path d="m6 18 2-12m9 17L31 9m-8 23 12-2" stroke="#f97d60" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
       </div>
-      <section class="gallery" aria-label="App screenshots" aria-roledescription="carousel">
+      <section id="screenshots" class="gallery" aria-label="App screenshots" aria-roledescription="carousel">
         <div class="stage">
           <button type="button" class="step prev" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#next"/></svg></button>
           <button type="button" class="screen" aria-label="Enlarge focus timer screenshot" aria-haspopup="dialog">
@@ -96,6 +135,10 @@
     </section>
     <p class="releaseJump"><a href="#releases">See what’s new in StudyLogz ↓</a></p>
     <section class="faq" aria-label="Installation and study data">
+      <details>
+        <summary>Where can I find StudyLogz on GitHub?</summary>
+        <p>The official <a href="https://github.com/dyuti1905/StudyLogz">StudyLogz GitHub repository</a> is maintained by <a href="https://github.com/dyuti1905">@dyuti1905</a>. It includes the source code for Mac, Android and the web, plus instructions for building the app yourself.</p>
+      </details>
       <details>
         <summary>How do I install StudyLogz?</summary>
         <p><strong>Mac</strong> — Unzip the download and drag StudyLogz into Applications. The app is ad hoc signed and hasn’t been notarised by Apple, so macOS may block it.</p>
@@ -152,7 +195,7 @@
   </main>
   <footer>
     <span><img src="site/logo.svg" width="26" height="26" alt="">StudyLogz</span>
-    <a href="https://github.com/dyuti1905/StudyLogz">Source code</a>
+    <a href="https://github.com/dyuti1905/StudyLogz">StudyLogz on GitHub</a>
     <a href="https://github.com/dyuti1905/StudyLogz/blob/main/LICENSE">MIT License</a>
     <a href="site/licenses.txt">Credits</a>
   </footer>

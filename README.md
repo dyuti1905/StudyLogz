@@ -1,14 +1,34 @@
 <p align="center">
-  <img src="ui/tomato.png" width="230" alt="StudyLogz tomato studying with headphones">
+  <img src="ui/logo.svg" width="62" alt="">
 </p>
 
-# StudyLogz
+<h1 align="center">StudyLogz</h1>
+
+<p align="center">A free, offline study timer, syllabus annotator and journal for Mac and Android.</p>
+
+## Download StudyLogz 2.1
+
+| Get the app | Requirements | Download size |
+| --- | --- | --- |
+| **[Download for Mac (.zip)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.1/StudyLogz-2.1-Mac.zip)** | macOS 13 Ventura or later · Apple silicon or Intel (64-bit) | 3.1 MB |
+| **[Download for Android (.apk)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.1/StudyLogz-2.1-Android.apk)** | Android 8.0 Oreo or later (API 26+) · up-to-date Android System WebView | 2.9 MB |
+
+[Verify these downloads with SHA-256](downloads/v2.1/SHA256SUMS) · [Build from source](BUILDING.md)
+
+**New in 2.1** — Export backup and Restore have more space in Settings and stack on narrow screens. Before updating, save a copy of your data with **Settings → Export backup**.
+
+- **Mac** — Unzip the file and move StudyLogz to Applications. This universal build is ad hoc signed and has no Apple notarisation. macOS may block it.
+- **Android** — Open the APK on your phone to install or update. This is a direct, independently signed download outside Google Play. It uses the same signing key as the original 2.0 APK.
+
+The packages passed automated tests and signing checks. Physical device testing is still pending.
+
+## About StudyLogz
 
 StudyLogz keeps a timer, an annotated syllabus and a study journal together for each subject. Start a session, switch to your syllabus and mark off topics as you go. When you finish, rate the session and leave yourself a note for next time.
 
 Use it on the **web**, **macOS** or **Android**. No sign-up or backend required.
 
-## Quick start
+## Run the browser edition
 
 From the project root, start a local server with Python 3.
 

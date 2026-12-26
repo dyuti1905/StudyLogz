@@ -11,7 +11,7 @@ function settings(){
  pop('Settings',`<label>Greeting name<input id="name" maxlength="26" value="${esc(state.user)}" placeholder="Your name"></label>
  <label class="toggle"><input type="checkbox" id="tick" ${state.sound?'checked':''}>Tick during the last 5 seconds</label>
  <div class="backup"><h3>Study data</h3><p>Saved in this browser on this device. Export a backup before clearing site data or switching devices. Backups include finished sessions and annotated syllabuses.</p>
- <div class="presets"><button type="button" id="export" class="outline">${ico('download',16)}Export backup</button><button type="button" class="outline" id="import">${ico('upload',16)}Restore</button></div>
+ <div class="backup-actions"><button type="button" id="export" class="outline">${ico('download',18)}<span>Export backup</span></button><button type="button" class="outline" id="import">${ico('upload',18)}<span>Restore</span></button></div>
  <input hidden type="file" accept=".json,application/json" id="restore"></div>
  ${footer('Save changes')}`,()=>{
  state.user=$('#name').value.trim();state.sound=$('#tick').checked;save();dialog.close();render()

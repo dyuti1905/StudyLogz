@@ -13,8 +13,8 @@ function settings(){
  <label class="toggle"><input type="checkbox" id="wishes" ${state.wishes!==false?'checked':''}>Holiday wishes &amp; calendar updates</label>
  <div class="holidayPref"><p>Uses Google Calendar’s public Holidays in India. Dates are saved offline and checked weekly. No personal calendar access.</p>
  <button class="outline" type="button" id="refreshDates">Refresh dates</button> <small id="dateStatus">${syncLabel()}</small></div>
- <div class="backup"><h3>Study data</h3><p>Stored on this device. Export a backup before changing devices or uninstalling. Restoring replaces all study data on the destination. Backups include finished sessions and annotated syllabuses.</p>
- <div class="presets"><button type="button" id="export" class="outline">${ico('download',16)}Export backup</button><button type="button" class="outline" id="import">${ico('upload',16)}Restore</button></div>
+ <div class="backup"><h3>Study data</h3><p>Back up finished sessions and annotated syllabuses before switching devices or uninstalling. Restoring a backup replaces all study data on this device.</p>
+ <div class="backup-actions"><button type="button" id="export" class="outline">${ico('download',18)}<span>Export backup</span></button><button type="button" class="outline" id="import">${ico('upload',18)}<span>Restore</span></button></div>
  <input hidden type="file" accept="application/json,.json" id="restore"></div>
  ${footer('Save changes')}`,()=>{
  state.wishes=$('#wishes').checked;state.user=$('#name').value.trim();state.sound=$('#tick').checked;save();dialog.close();render()

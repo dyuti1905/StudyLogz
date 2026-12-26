@@ -123,8 +123,8 @@ header{margin-bottom:29px}
 .sectionTitle>div,.presets{gap:9px}
 .outline{padding:0 14px;border-radius:11px;height:40px;font-size:.9rem;gap:8px;font-weight:570;display:inline-flex;align-items:center;justify-content:center}
 .outline:disabled{opacity:.45}
-.outline:has(>svg:only-child){width:40px;padding:0}
-.outline>svg:only-child{width:18px}
+button.outline[aria-label]{width:40px;padding:0}
+button.outline[aria-label]>svg{width:18px}
 .filter{position:relative;padding:0;gap:0}
 .filter svg{position:absolute;pointer-events:none}
 .filter svg:first-child{left:12px}
@@ -191,7 +191,13 @@ textarea{resize:vertical}
 .themes button[data-theme=night] span{background:linear-gradient(125deg,#211e2d,#9b8dd7)}
 .toggle{display:flex;gap:10px;align-items:center;cursor:pointer}
 .toggle input{margin:0;width:19px;height:19px;accent-color:var(--a)}
-.backup{border-top:1px solid var(--border);margin-top:22px;padding-top:22px}
+.backup{border-top:1px solid var(--border);margin-top:20px;padding-top:20px}
+.backup-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:12px}
+.backup-actions button{height:auto;min-height:48px;padding:11px 14px;font-size:.94rem;line-height:1.35;font-weight:650;gap:10px;overflow-wrap:anywhere}
+.backup-actions svg{color:var(--strong)}
+.backup+.footer{border-top:1px solid var(--border);margin-top:20px;padding-top:18px;flex-wrap:wrap}
+.backup+.footer button{height:auto;min-height:44px;padding:10px 15px}
+.toggle input{flex-shrink:0}
 .backup p{font-size:.94rem;margin:8px 0 18px;line-height:1.55}
 #toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,12px);opacity:0;transition:.2s;pointer-events:none;background:#322928;color:white;font-size:.94rem;padding:12px 19px;border-radius:15px;text-align:center;width:max-content;max-width:90vw;z-index:100}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -307,7 +313,7 @@ canvas{display:block;width:100%}
  .sectionTitle>div{gap:5px}
  .sectionTitle h2{font-size:1.12rem}
  .sectionTitle .outline{height:35px;font-size:.82rem;border-radius:10px}
- .sectionTitle .addlog,.sectionTitle .outline:has(>svg:only-child){width:35px}
+ .sectionTitle .addlog,.sectionTitle button.outline[aria-label]{width:35px}
  .filter svg:first-child{display:none}
  .filter select,.filter:has(option:first-child:checked) select{width:91px;padding:0 25px 0 10px}
  .filter:has(option:nth-child(n+3):checked) select{width:105px}

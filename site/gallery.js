@@ -18,7 +18,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 let current = 0
 let phone = phoneQuery.matches
 const frames = $('.frames')
-const path = (name, mobile) => 'site/shots/' + name + (mobile ? '-phone' : '') + '.jpg'
+// Use the release stamp from index.html so previously cached screenshots cannot
+// hide new features after an upgrade.
+const releaseStamp = new URL(document.currentScript.src).search
+const path = (name, mobile) => 'site/shots/' + name + (mobile ? '-phone' : '') + '.jpg' + releaseStamp
 const dots = slides.map(([,title], i) => {
   const button = document.createElement('button')
   button.type = 'button'
@@ -49,7 +52,7 @@ function warm(host,index,mobile) {
     deck.set(url,ready)
     // Keep memory bounded when changing viewport or switching platforms.
     for (const key of deck.keys()) {
-      if (key.endsWith('-phone.jpg') !== mobile) deck.delete(key)
+      if (key.endsWith('-phone.jpg'+releaseStamp) !== mobile) deck.delete(key)
     }
   }
   return deck.get(url)

@@ -66,11 +66,12 @@ def packages(check):
         p=root/name
         s=p.read_text()
         old=re.search(r'Download StudyLogz ([\d.]+)',s)[1]
-        for label in ['downloads/v','StudyLogz-','Download StudyLogz ','Download version ','<small>v','New in ']:
+        for label in ['downloads/v','StudyLogz-','Download StudyLogz ','Download version ','<small>v','New in ','?v=']:
             s=s.replace(label+old,label+version)
         for f in [apk,mac,androidzip]:
             assert 'downloads/v'+version+'/'+f.name in s
         if name=='index.html':
+            assert 'site/gallery.js?v='+version in s and 'site/style.css?v='+version in s
             s=re.sub('<!-- releases -->.*?<!-- /releases -->',lambda m:notes(),s,flags=re.S)
             assert notes() in s
             for label,f in [('ZIP',mac),('APK',apk)]:

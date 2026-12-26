@@ -13,6 +13,8 @@
 | **[Download for Mac (.zip)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.1/StudyLogz-2.1-Mac.zip)** | macOS 13 Ventura or later · Apple silicon or Intel (64-bit) | 3.1 MB |
 | **[Download for Android (.apk)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.1/StudyLogz-2.1-Android.apk)** | Android 8.0 Oreo or later (API 26+) · up-to-date Android System WebView | 2.9 MB |
 
+**Android alternative** — If the APK link fails, [download the Android ZIP](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.1/StudyLogz-2.1-Android.zip) and extract the same signed APK before opening it.
+
 [Verify these downloads with SHA-256](downloads/v2.1/SHA256SUMS) · [Build from source](BUILDING.md)
 
 **New in 2.1** — Export backup and Restore have more space in Settings and stack on narrow screens. Before updating, save a copy of your data with **Settings → Export backup**.

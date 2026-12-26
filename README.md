@@ -8,18 +8,18 @@
 
 [Visit StudyLogz and browse the screenshots](https://dyuti1905.github.io/StudyLogz/)
 
-## Download StudyLogz 2.2
+## Download StudyLogz 2.3
 
 | Get the app | Requirements | Download size |
 | --- | --- | --- |
-| **[Download for Mac (.zip)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.2/StudyLogz-2.2-Mac.zip)** | macOS 13 Ventura or later · Apple silicon or Intel (64-bit) | 3.1 MB |
-| **[Download for Android (.apk)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.2/StudyLogz-2.2-Android.apk)** | Android 8.0 Oreo or later (API 26+) · up-to-date Android System WebView | 2.9 MB |
+| **[Download for Mac (.zip)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.3/StudyLogz-2.3-Mac.zip)** | macOS 13 Ventura or later · Apple silicon or Intel (64-bit) | 3.1 MB |
+| **[Download for Android (.apk)](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.3/StudyLogz-2.3-Android.apk)** | Android 8.0 Oreo or later (API 26+) · up-to-date Android System WebView | 2.9 MB |
 
-**Android alternative** — If the APK link fails, [download the Android ZIP](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.2/StudyLogz-2.2-Android.zip) and extract the same signed APK before opening it.
+**Android alternative** — If the APK link fails, [download the Android ZIP](https://raw.githubusercontent.com/dyuti1905/StudyLogz/main/downloads/v2.3/StudyLogz-2.3-Android.zip) and extract the same signed APK before opening it.
 
-[Verify these downloads with SHA-256](downloads/v2.2/SHA256SUMS) · [Build from source](BUILDING.md)
+[Verify these downloads with SHA-256](downloads/v2.3/SHA256SUMS) · [Build from source](BUILDING.md)
 
-**New in 2.2** — Mac and Android can now exchange completed sessions over Bluetooth (beta). Before updating, save a copy of your data with **Settings → Export backup**.
+**New in 2.3** — See update alerts and read the changes in each version. Before updating, save a copy of your data with **Settings → Export backup**.
 
 - **Mac** — Unzip the file and move StudyLogz to Applications. This universal build is ad hoc signed and has no Apple notarisation. macOS may block it.
 - **Android** — Open the APK on your phone to install or update. This is a direct, independently signed download outside Google Play. It uses the same signing key as the original 2.0 APK.
@@ -53,9 +53,19 @@ For desktop and mobile builds, see the [macOS](BUILDING.md#build-for-mac) and [A
 - **Subjects** — Keep up to 15 subjects separate. Use the subject menu to switch between them, rename one or change its icon.
 - **Appearance** — Pick one of six themes, including dark mode, and personalise the greeting in Settings.
 
+## Update notifications
+
+Install the latest Mac or Android build once. Versions 2.2 and earlier cannot check for updates. From 2.3 onwards, StudyLogz checks the [public release list](https://dyuti1905.github.io/StudyLogz/updates.json) when it opens, periodically while running and when returning to the app after a break. No study data is sent. The list and notification preferences are stored separately from study records.
+
+- Open **Settings → Updates** to check now, see earlier changes, or turn automatic checks off.
+- Enable **System notifications** to receive a local alert with release highlights. Allow notifications in system settings when asked. Android can also check in the background on a roughly six-hour schedule, subject to OS limits. On Mac, keep StudyLogz running for system alerts.
+- Choose the download button when ready. The app opens the matching package on GitHub Pages. Installation remains manual.
+
+[Read the release notes](https://dyuti1905.github.io/StudyLogz/#releases)
+
 ## Bluetooth sync (beta)
 
-1. Install 2.2 on both devices. Finish any timers and export a backup from each device. Use matching names for the subjects you want to combine.
+1. Install the latest version on both devices. Finish any timers and export a backup from each device. Use matching names for the subjects you want to combine.
 2. Turn on Bluetooth. In **Settings → Bluetooth sync** on Android, tap **Make discoverable**. On your Mac, open the same panel and choose **Find phone**.
 3. Allow Bluetooth access and accept any system pairing prompts for your devices. Only choose **Codes match** if you see the same six digits in both apps.
 4. Keep both apps open until each shows **Progress synced**. If a connection drops, start a new sync on both devices. Repeating a sync recognises previously shared sessions.

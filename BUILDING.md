@@ -80,3 +80,15 @@ Run `bash scripts/test.sh` with Node.js 22 or newer. The simulated link runs bot
 For a physical test, use disposable study data and finish all timers. Create one shared subject with distinct sessions and one device-only subject. Follow the [pairing steps](README.md#bluetooth-sync-beta). Check the notes, ratings and calendar totals on both devices and repeat to verify that session counts remain stable. Edit a note on one device and a rating on the other, then sync again. Test cancellation, denied permissions, Bluetooth off, and disconnecting mid-transfer before repeating the sync.
 
 Android advertises a custom service. The Mac initiates a connection, writes a six-digit confirmation code and waits for approval on both screens. The encrypted characteristic carries bounded, acknowledged chunks of UTF-8 progress encoded in base64. Both sides validate and merge their snapshots locally. The Mac saves first, then requests the phone save and waits for acknowledgement. The two saves are independent. If a device disconnects between saves, retry to reconcile the histories.
+
+## Publish a new version
+
+The update feed is a static file on the same GitHub Pages site as the downloads. Only a published build should trigger an alert. Development commits alone do not announce an update.
+
+1. Prepend a release to `updates.json`. Increase both the integer build number and the numeric version. Use a short title and write the user-visible changes as separate list entries. Keep the newest release first.
+2. Run `python3 scripts/release.py prepare`. This refreshes the Android manifest and bundled offline release notes. macOS reads the same version during packaging.
+3. Run `bash scripts/test.sh`, build both native apps as described above and sign Android with the existing release key. Verify both packages on real devices before broad distribution.
+4. Run `python3 scripts/release.py package` followed by `python3 scripts/release.py check`. The script prepares the versioned APK, both ZIPs, file hashes, download links and website notes. Review the README highlights and screenshots.
+5. Commit the feed, generated files and versioned packages together. Git ignores binary packages by default, so explicitly add just the new version directory with `git add -f downloads/vX.Y/` after substituting the version. Keep signing keys outside the repository. Verify the live downloads and feed after Pages finishes deploying.
+
+The native bridges only open a fixed GitHub Pages download path with a numeric version. Remote notes are treated as text and never as executable JavaScript. Check the Android job with notifications allowed and denied, and test the Mac app both in front and behind another window. Verify duplicate suppression, tapping the alert, skipped releases and offline startup.

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9f3">
-  <meta name="description" content="Explore StudyLogz, a free offline focus timer, session journal and syllabus tracker for Mac and Android. Download version 2.2.">
+  <meta name="description" content="Explore StudyLogz, a free offline focus timer, session journal and syllabus tracker for Mac and Android. Download version 2.3.">
   <meta name="referrer" content="no-referrer">
   <title>StudyLogz — Study tracker for Mac and Android</title>
   <link rel="icon" type="image/svg+xml" href="site/logo.svg">
@@ -74,36 +74,37 @@
       </section>
     </section>
     <section id="download" aria-labelledby="download-name">
-      <h2 id="download-name" class="sr">Download StudyLogz 2.2</h2>
+      <h2 id="download-name" class="sr">Download StudyLogz 2.3</h2>
       <div class="options">
         <article>
-          <a class="pill get" href="downloads/v2.2/StudyLogz-2.2-Mac.zip" download="StudyLogz-2.2-Mac.zip">
+          <a class="pill get" href="downloads/v2.3/StudyLogz-2.3-Mac.zip" download="StudyLogz-2.3-Mac.zip">
             <svg class="apple" aria-hidden="true"><use href="#apple"/></svg>Download for Mac
           </a>
           <h3>macOS 13 Ventura or later</h3>
           <p>Apple silicon or Intel (64-bit)</p>
-          <small>v2.2 · ZIP · 3.1 MB</small>
+          <small>v2.3 · ZIP · 3.1 MB</small>
         </article>
         <article>
-          <a class="pill get" href="downloads/v2.2/StudyLogz-2.2-Android.apk" download="StudyLogz-2.2-Android.apk">
+          <a class="pill get" href="downloads/v2.3/StudyLogz-2.3-Android.apk" download="StudyLogz-2.3-Android.apk">
             <svg class="android" aria-hidden="true"><use href="#android"/></svg>Download for Android
           </a>
           <h3>Android 8.0 Oreo or later</h3>
           <p>Up-to-date Android System WebView</p>
-          <small>v2.2 · APK · 2.9 MB</small>
+          <small>v2.3 · APK · 2.9 MB</small>
         </article>
       </div>
     </section>
+    <p class="releaseJump"><a href="#releases">See what’s new in StudyLogz ↓</a></p>
     <section class="faq" aria-label="Installation and study data">
       <details>
         <summary>How do I install StudyLogz?</summary>
         <p><strong>Mac</strong> — Unzip the download and drag StudyLogz into Applications. The app is ad hoc signed and hasn’t been notarised by Apple, so macOS may block it.</p>
-        <p><strong>Android</strong> — Open the downloaded APK to start installation. This is an independently signed app distributed outside Google Play. If you need the <a href="downloads/v2.2/StudyLogz-2.2-Android.zip" download>Android ZIP</a>, extract the APK before opening it.</p>
-        <p><a href="https://github.com/dyuti1905/StudyLogz/blob/main/downloads/v2.2/SHA256SUMS">Check the SHA-256 file hashes</a> on GitHub.</p>
+        <p><strong>Android</strong> — Open the downloaded APK to start installation. This is an independently signed app distributed outside Google Play. If you need the <a href="downloads/v2.3/StudyLogz-2.3-Android.zip" download>Android ZIP</a>, extract the APK before opening it.</p>
+        <p><a href="https://github.com/dyuti1905/StudyLogz/blob/main/downloads/v2.3/SHA256SUMS">Check the SHA-256 file hashes</a> on GitHub.</p>
       </details>
       <details>
         <summary>How do I sync my Mac and Android phone?</summary>
-        <p>Install StudyLogz 2.2 on both devices. Finish any timers, back up each device, then open <strong>Settings → Bluetooth sync</strong> on both.</p>
+        <p>Install the latest version on both devices. Finish any timers, back up each device, then open <strong>Settings → Bluetooth sync</strong> on both.</p>
         <p>Tap <strong>Make discoverable</strong> on Android, then <strong>Find phone</strong> on your Mac. Allow Bluetooth access, pair if prompted and confirm the matching code on both screens. Keep the apps open until both show “Progress synced”.</p>
         <p>Sync merges finished sessions by subject name. Notes, ratings and individual session deletions travel both ways. Images and settings stay local. Your phone needs Bluetooth LE advertising support. This feature is in beta and awaits physical device testing.</p>
       </details>
@@ -115,12 +116,38 @@
       <details>
         <summary>Does StudyLogz work offline?</summary>
         <p>Yes. Your sessions, notes and syllabus images stay on your device. You can study without an account or internet connection.</p>
-        <p>When online, the app checks Google Calendar’s public Holidays in India calendar for festival greetings. You can switch this off in Settings.</p>
+        <p>When online, the app checks Google Calendar’s public Holidays in India calendar for festival greetings. You can switch this off in Settings. Update checks are separate and can also be disabled.</p>
       </details>
       <details>
-        <summary>What’s new in version 2.2?</summary>
-        <p>Sync completed sessions over Bluetooth from Settings. StudyLogz uses the combined history to update your calendar and study streaks. You can still export and restore a full backup.</p>
+        <summary>How do update notifications work?</summary>
+        <p>Install version 2.3 or newer once. Open <strong>Settings → Updates</strong> to check for releases, read the changes and enable system notifications. Earlier builds can’t receive alerts.</p>
+        <p>StudyLogz checks a small release list on GitHub Pages. Android can check in the background with notifications enabled. Your Mac checks while the app is running. Downloads and installation are always your choice.</p>
       </details>
+    </section>
+    <section id="releases" class="faq" aria-labelledby="changes-title">
+      <h2 id="changes-title">Release notes</h2>
+      <!-- releases -->
+      <details id="v2.3">
+        <summary>Version 2.3 · Update alerts</summary>
+        <p>See a notice when a new version is available.</p>
+        <p>Read what changed in each release, even if you skipped a version.</p>
+        <p>Choose system notifications or check for updates in Settings.</p>
+      </details>
+      <details id="v2.2">
+        <summary>Version 2.2 · Bluetooth sync</summary>
+        <p>Sync sessions, ratings and notes between Android and Mac over Bluetooth (beta).</p>
+        <p>Your calendar totals and streaks update from the combined history.</p>
+      </details>
+      <details id="v2.1">
+        <summary>Version 2.1 · Easier backups</summary>
+        <p>Export backup and Restore have more room in Settings and stack on narrow screens.</p>
+      </details>
+      <details id="v2.0">
+        <summary>Version 2.0 · StudyLogz for Mac and Android</summary>
+        <p>Study offline with timers, subject journals, calendars and syllabus annotation.</p>
+        <p>Save and restore backups and get greetings on Indian holidays.</p>
+      </details>
+      <!-- /releases -->
     </section>
   </main>
   <footer>

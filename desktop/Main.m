@@ -6,6 +6,7 @@ static WKWebView *web;
 static NSString *feed=@"https://calendar.google.com/calendar/ical/en.indian%23holiday%40group.v.calendar.google.com/public/basic.ics";
 typedef void (^Reply)(id,NSString*);
 #import "Bluetooth.h"
+#import "Updates.h"
 static NSMenu *submenu(NSMenu *bar, NSString *title) {
  NSMenu *sub=[[NSMenu alloc] initWithTitle:title];
  [[bar addItemWithTitle:title action:NULL keyEquivalent:@""] setSubmenu:sub];
@@ -30,7 +31,7 @@ static void menus(NSApplication *app) {
  [app setMainMenu:bar];
 }
 static BOOL validKey(NSString *key){
- if([key isEqualToString:@"studylogz"]||[key isEqualToString:@"festivals"])return YES;
+ if([key isEqualToString:@"studylogz"]||[key isEqualToString:@"festivals"]||[key isEqualToString:@"updates"])return YES;
  const char *k=[key UTF8String];
  return (strncmp(k,"img-",4)==0||strncmp(k,"ink-",4)==0)&&strlen(k)>7&&strlen(k)<70&&strspn(k+4,"0123456789abcdef-")==strlen(k)-4;
 }
@@ -38,6 +39,7 @@ static BOOL validKey(NSString *key){
 @end
 @implementation Controller
 - (void)applicationDidFinishLaunching:(id)notification {
+ [[UNUserNotificationCenter currentNotificationCenter] setDelegate:self];
  folder=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/StudyLogz"];
  [[NSFileManager defaultManager] createDirectoryAtPath:folder withIntermediateDirectories:YES attributes:nil error:NULL];
  entry=[[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"StudyLogz.html"];
@@ -54,6 +56,18 @@ static BOOL validKey(NSString *key){
  NSURL *file=[NSURL fileURLWithPath:entry];
  [web loadFileURL:file allowingReadAccessToURL:file];
  [window makeKeyAndOrderFront:nil];[[NSApplication sharedApplication] activateIgnoringOtherApps:YES];
+}
+- (void)userNotificationCenter:(id)center willPresentNotification:(id)note withCompletionHandler:(void (^)(NSUInteger))done {
+ done(8|16); // Notification list and banner, silent during study.
+}
+- (void)userNotificationCenter:(id)center didReceiveNotificationResponse:(id)response withCompletionHandler:(void (^)(void))done {
+ dispatch_async(dispatch_get_main_queue(),^{
+   pendingNotes=YES;
+   [window makeKeyAndOrderFront:nil];
+   [[NSApplication sharedApplication] activateIgnoringOtherApps:YES];
+   [web evaluateJavaScript:@"window.onReleaseNotification?.()" completionHandler:nil];
+   done();
+ });
 }
 - (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication*)app {return YES;}
 - (void)webView:(WKWebView*)w decidePolicyForNavigationAction:(WKNavigationAction*)action decisionHandler:(void (^)(NSInteger))handler {
@@ -73,6 +87,9 @@ static BOOL validKey(NSString *key){
  if(![args isKindOfClass:[NSArray class]]||[args count]!=3){reply(nil,@"Invalid arguments");return;}
  NSString *op=[args objectAtIndex:0],*key=[args objectAtIndex:1],*value=[args objectAtIndex:2];
  if(![op isKindOfClass:[NSString class]]||![key isKindOfClass:[NSString class]]||![value isKindOfClass:[NSString class]]){reply(nil,@"Invalid request");return;}
+ if([op isEqualToString:@"releases"]||strncmp([op UTF8String],"update",6)==0){
+   releaseCommand(op,key,value,reply);return;
+ }
  if([op isEqualToString:@"bluetooth"]){
    if(!bluetooth)bluetooth=[StudyCentral new];
    [bluetooth command:key value:value reply:reply];return;

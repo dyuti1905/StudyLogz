@@ -5,6 +5,17 @@ const onDevice=!!(mac||android)
 async function device(op,key='',data=''){
  if(mac)return mac.postMessage([op,key,data])
  if(android){
+   if(op==='releases'||op==='updateAlerts'&&key==='on')return new Promise((resolve,reject)=>{
+     const checking=op==='releases',callback=checking?'receiveUpdates':'receiveAlerts'
+     const timer=setTimeout(()=>{delete window[callback];reject(Error('Timed out'))},checking?23000:120000)
+     window[callback]=result=>{
+       clearTimeout(timer);delete window[callback]
+       if(result)resolve(result)
+       else reject(Error('Unavailable'))
+     }
+     if(checking)android.releaseCheck()
+     else android.enableAlerts()
+   })
    if(op==='calendar')return new Promise((resolve,reject)=>{
      const t=setTimeout(()=>reject(Error('Timed out')),25000)
      window.receiveCalendar=s=>{clearTimeout(t);s?resolve(s):reject(Error('Offline'))}
@@ -28,6 +39,7 @@ async function boot(){
  if(cached)loadFestivals(cached)
  }catch{}
  init()
+ if(typeof releases!=='undefined')await releases.init()
  if(state.wishes!==false&&Date.now()-holidayRefresh>7*86400000)updateHolidays()
 }
 const encodeFile=blob=>new Promise((resolve,reject)=>{

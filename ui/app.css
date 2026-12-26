@@ -393,3 +393,53 @@ body:not([data-theme=night]) .wish.diya{background:linear-gradient(112deg,#fff2c
 #syncPanel strong{display:block;color:var(--strong);letter-spacing:.2em;font-size:2rem;font-variant-numeric:tabular-nums;margin-top:12px}
 #syncAction{width:100%;font-size:1rem}
 .syncInfo{margin-top:16px;max-width:43ch}
+/* Release notices stay outside the timer and never interrupt a focus session. */
+.focus #releaseNotice{display:none}
+.updatesLink,.updateBanner{display:flex;align-items:center;background:var(--tint);border-radius:14px;width:100%;margin:0 0 18px;gap:10px}
+.updatesLink{padding:12px 14px;font-weight:690}
+.updatesLink small{margin-left:auto;color:var(--strong);font-weight:650}
+.updatesLink svg,.updateBanner button:first-child>svg{color:var(--strong)}
+.updateBanner{padding:0 10px 0 0}
+.updateBanner button:first-child{flex:1;justify-content:flex-start;text-align:left;padding:13px 16px;gap:13px;font-size:.96rem}
+.updateBanner small{display:block;margin-top:2px;color:var(--strong);font-weight:560}
+.updateBanner button:first-child svg:last-child{margin-left:auto}
+.updateBanner .icon{flex:none}
+#releasePanel{font-size:.95rem}
+.releaseHero{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:16px;border-radius:16px;background:linear-gradient(120deg,var(--start),var(--mid) 50%,var(--stop));color:#322626}
+.releaseHero>span{width:42px;height:42px;display:grid;place-items:center;background:#fff9;border-radius:15px;flex:none}
+.releaseHero svg{width:25px;height:25px}
+.releaseHero div{flex:1 0 min(145px,100%)}
+.releaseHero small{display:block;color:#594943;margin-top:4px;font-size:.8rem}
+#releaseCheck{background:#fff;color:#352927;padding:10px 14px;border-radius:12px;font-size:.9rem;box-shadow:0 1px 4px #38210c0a}
+#releaseCheck:disabled{opacity:.65}
+#releaseGet{width:100%;margin-top:12px;min-height:46px}
+#releasePanel>h3{margin:23px 0 7px}
+#releaseHistory{margin:0 0 20px}
+#releaseHistory details{border-bottom:1px solid var(--border)}
+#releaseHistory summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;align-items:center;gap:11px;font-weight:660;overflow-wrap:anywhere}
+#releaseHistory summary::-webkit-details-marker{display:none}
+#releaseHistory summary span{font-weight:710;padding:4px 9px;letter-spacing:0;background:var(--tint);color:var(--strong);border-radius:8px;font-size:.83rem;flex:none}
+#releaseHistory summary svg{margin-left:auto}
+#releaseHistory details[open] svg{transform:rotate(180deg)}
+#releaseHistory ul{line-height:1.48;margin:0 0 14px;padding-left:23px;color:var(--muted);overflow-wrap:anywhere;font-size:.92rem}
+#releaseHistory li+li{margin-top:5px}
+#releaseHistory li::marker{color:var(--strong)}
+#releasePanel label.toggle{display:flex;align-items:center;gap:12px;margin:0 0 13px}
+#releaseInfo{font-size:.86rem;line-height:1.5}
+@media (max-width:460px){
+ .releaseHero{gap:9px;padding:13px}
+ #releaseCheck{width:100%;min-height:41px}
+ .updatesLink{gap:7px;padding:12px 10px}
+ .updatesLink small{font-size:.79rem}
+ .updateBanner button:first-child{padding:12px 8px 12px 12px;gap:9px}
+ .updateBanner button:first-child svg:last-child{display:none}
+}
+/* Keep the settings actions in view on laptop and phone screens. */
+dialog:has(.updatesLink){padding-block:18px}
+dialog:has(.updatesLink) .modal-head{margin-bottom:12px}
+dialog .updatesLink{margin-bottom:14px}
+dialog:has(.updatesLink) label{margin-bottom:13px}
+dialog:has(.updatesLink) label.toggle{display:flex;gap:10px;margin-bottom:12px}
+dialog:has(.updatesLink) .backup{padding-top:14px}
+dialog:has(.updatesLink) .backup p{margin:6px 0 12px;line-height:1.4}
+dialog:has(.updatesLink) .footer{margin-top:14px;padding-top:14px}

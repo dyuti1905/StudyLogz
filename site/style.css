@@ -210,3 +210,12 @@ dialog button:focus-visible{outline-color:#ffe19c}
  .options{padding-inline:12px}
  .get{gap:8px;font-size:1.04rem}
 }
+
+.releaseJump{text-align:center;margin:24px auto 0;font-weight:630}
+.releaseJump a{color:#ac3929;text-decoration:underline;text-underline-offset:4px}
+#releases{border:0;scroll-margin-top:28px}
+#changes-title{font:850 1.95rem/1.25 Nunito,sans-serif;letter-spacing:-.04em;padding:0 0 14px;border-bottom:1px solid var(--line)}
+#releases details:first-of-type summary{color:#ac3929}
+#releases details p{padding-left:21px;position:relative}
+#releases details p::before{content:'•';position:absolute;left:3px;color:#b5442f}
+@media(max-width:420px){.dots button{width:25px}}

@@ -6,6 +6,7 @@ const slides = [
   ['calendar', 'Calendar', 'Pick a day to see what you studied and how long you spent on it.', 'A monthly calendar with daily study totals and the selected day’s sessions.'],
   ['themes', 'Appearance', 'Choose from six themes, including Dusk for late study sessions.', 'The Appearance panel with Dusk selected and five other gradient themes.'],
   ['sync', 'Bluetooth sync', 'Sync sessions, ratings and notes directly between your Mac and Android phone.', 'Bluetooth sync in StudyLogz with a phone and Mac connected by Bluetooth.'],
+  ['updates', 'Update alerts', 'Read the changes in every version and choose how to hear about new releases.', 'Updates panel with release notes, a manual check and notification preferences.'],
   ['settings', 'Settings', 'Export your progress or restore a backup on another device.', 'Settings showing holiday wishes and separate Export backup and Restore buttons.']
 ]
 const $ = selector => document.querySelector(selector)

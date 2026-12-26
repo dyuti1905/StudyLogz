@@ -16,9 +16,24 @@ public final class Main extends Activity {
   static final String FEED="https://calendar.google.com/calendar/ical/en.indian%23holiday%40group.v.calendar.google.com/public/basic.ics";
   static final String HOME="https://appassets.androidplatform.net/";
   WebView view;
+  private volatile boolean pendingNotes;
+  private static final int POST_ALERTS=61;
+  private void allowAlerts(){
+    boolean ok=false;
+    try{ok=UpdateJob.enable(this,true);}catch(RuntimeException ignored){}
+    view.evaluateJavascript("window.receiveAlerts?.('"+(ok?"on":"denied")+"')",null);
+  }
+  @Override protected void onNewIntent(Intent intent){
+    super.onNewIntent(intent);
+    if(UpdateJob.ACTION.equals(intent.getAction())){
+      pendingNotes=true;
+      view.evaluateJavascript("window.onReleaseNotification?.()",null);
+    }
+  }
   final SyncServer sync = new SyncServer(this);
   @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){
     super.onRequestPermissionsResult(request,permissions,results);
+    if(request==POST_ALERTS)allowAlerts();
     if(request==SyncServer.PERMISSIONS)sync.permissionResult(results);
   }
   @Override protected void onDestroy(){
@@ -29,6 +44,7 @@ public final class Main extends Activity {
   volatile File pending;
   @Override public void onCreate(Bundle saved){
     super.onCreate(saved);
+    pendingNotes=UpdateJob.ACTION.equals(getIntent().getAction());
     view=new WebView(this);
     view.setBackgroundColor(0xfffcfbf9);
     android.widget.FrameLayout frame=new android.widget.FrameLayout(this);
@@ -101,9 +117,39 @@ public final class Main extends Activity {
   }
   @Override public void onBackPressed(){view.evaluateJavascript("if(typeof platformBack==='function')platformBack()",null);}
   public final class Bridge {
+    @JavascriptInterface public void releaseCheck(){
+      new Thread(()->{
+        String body="";
+        try{body=UpdateJob.fetch(null);UpdateJob.announce(Main.this,body);}catch(Exception ignored){}
+        final String result=JSONObject.quote(body);
+        runOnUiThread(()->{if(!isDestroyed())view.evaluateJavascript("window.receiveUpdates?.("+result+")",null);});
+      },"StudyLogz releases").start();
+    }
+    @JavascriptInterface public void enableAlerts(){
+      runOnUiThread(()->{
+        if(android.os.Build.VERSION.SDK_INT>=33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=0)
+          requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},POST_ALERTS);
+        else allowAlerts();
+      });
+    }
     @JavascriptInterface public void background(){runOnUiThread(()->moveTaskToBack(true));}
     @JavascriptInterface public synchronized String store(String op,String key,String text){
       try{
+        if(op.equals("updateOpen")){
+          if(!key.matches("[0-9]{1,4}([.][0-9]{1,4}){1,2}"))return null;
+          String path=UpdateJob.ROOT+"downloads/v"+key+"/StudyLogz-"+key+"-Android.apk";
+          runOnUiThread(()->{
+            try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(path)));}
+            catch(RuntimeException e){message("Open dyuti1905.github.io/StudyLogz/ to download.");}
+          });
+          return "ok";
+        }
+        if(op.equals("updateAlerts")){
+          if(key.equals("off"))UpdateJob.enable(Main.this,false);
+          return UpdateJob.prefs(Main.this).getBoolean("enabled",false)&&UpdateJob.permitted(Main.this)?"on":"off";
+        }
+        if(op.equals("updateCache"))return UpdateJob.prefs(Main.this).getString("notes","");
+        if(op.equals("updateTap")){boolean open=pendingNotes;pendingNotes=false;return open?"open":"";}
         if(op.equals("bluetooth"))return sync.command(key,text);
         if(op.equals("export")){
           if(pending!=null||!key.matches("StudyLogz-(syllabus[.]png|[0-9-]+[.]json)"))return null;
@@ -118,7 +164,7 @@ public final class Main extends Activity {
             try{startActivityForResult(save,11);}catch(Exception e){pending=null;temp.delete();message("No file picker available.");}
           });return "choose";
         }
-        if(!key.matches("studylogz|festivals|(img|ink)-[a-f0-9-]{4,64}"))return null;
+        if(!key.matches("studylogz|updates|festivals|(img|ink)-[a-f0-9-]{4,64}"))return null;
         AtomicFile file=new AtomicFile(new File(getFilesDir(),key));
         switch(op){
           case "read":try{return new String(file.readFully(),StandardCharsets.UTF_8);}catch(FileNotFoundException e){return file.getBaseFile().exists()?null:"";}

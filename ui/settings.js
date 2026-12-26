@@ -12,18 +12,22 @@ function settings(){
   state.wishes=$('#wishes').checked;state.user=$('#name').value.trim();state.sound=$('#tick').checked
   return save()
  }
- pop('Settings',`<label>Greeting name<input id="name" maxlength="26" value="${esc(state.user)}" placeholder="Your name"></label>
+ pop('Settings',`<button id="openUpdates" class="updatesLink" type="button">${releases.bell}<span>Updates</span><small>${releases.label()}</small>${ico('chevron-right',17)}</button>
+ <label>Greeting name<input id="name" maxlength="26" value="${esc(state.user)}" placeholder="Your name"></label>
  <label class="toggle"><input type="checkbox" id="tick" ${state.sound?'checked':''}>Tick during the last 5 seconds</label>
  <label class="toggle"><input type="checkbox" id="wishes" ${state.wishes!==false?'checked':''}>Holiday wishes &amp; calendar updates</label>
- <div class="holidayPref"><p>Uses Google Calendar’s public Holidays in India. Dates are saved offline and checked weekly. No personal calendar access.</p>
+ <div class="holidayPref"><p>Checks Google Calendar’s public Indian holidays weekly and saves dates offline.</p>
  <button class="outline" type="button" id="refreshDates">Refresh dates</button> <small id="dateStatus">${syncLabel()}</small></div>
- <div class="backup"><h3>Study data</h3><p>Backups include sessions and syllabuses. Restoring replaces all study data on this device.</p>
+ <div class="backup"><h3>Study data</h3><p>Back up sessions and syllabuses. Restore replaces all local study data.</p>
  <div class="backup-actions"><button type="button" id="export" class="outline">${ico('download',18)}<span>Export backup</span></button><button type="button" class="outline" id="import">${ico('upload',18)}<span>Restore</span></button></div>
  <button type="button" class="syncLink" id="openSync">${bluetoothIcon} Bluetooth sync ${ico('chevron-right',18)}</button>
  <input hidden type="file" accept="application/json,.json" id="restore"></div>
  ${footer('Save changes')}`,()=>{
  apply();dialog.close();render()
  })
+ $('#openUpdates').onclick=async()=>{
+  if(await apply()&&dialog.open&&$('#openUpdates')){render();releases.open()}
+ }
  $('#openSync').onclick=async()=>{
   if(state.active)return toast('Finish your session before syncing.')
   if(await apply()&&dialog.open&&$('#openSync')){render();syncDialog()}
